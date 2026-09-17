@@ -1245,6 +1245,8 @@ port and password.
 - Rojeco PTM-001, PAF-186B pet feeders
 - Rojeco V200 DU3L-VS camera pet feeder
 - Sailesi self-cleaning litter box
+- Self-cleaning cat litter box with camera (OEM, product id
+  fpvvwnudubvi5zbv)
 - Sobralik pet fountain
 - Tesla Smart pet feeder
 - Tonepie T1PRO cat litter box

@@ -3,6 +3,26 @@
 All notable changes to this fork are documented here. This project is a fork of
 tuya-local; entries below cover changes made in the fork.
 
+## 2026.9.1 - 2026-09-17
+
+### Added
+- Support for a **self-cleaning cat litter box with a built in camera**
+  (product id `fpvvwnudubvi5zbv`, model id `e1n272hw`, category `sp`):
+  clean, empty and levelling buttons, auto clean with adjustable clean
+  delay and levelling angle, cat weight, daily visit count and visit
+  duration sensors, cat presence and waste bin sensors with bin reset,
+  exhaust pipe diagnostic, UV sterilization, automatic and on demand
+  deodorising, chamber temperature and humidity, plus the camera side:
+  PTZ and zoom control, cruise, motion detection with sensitivity,
+  interval and area, human filter, motion tracking, privacy mode,
+  night vision and night mode, anti-flicker, siren, volume, SD card
+  recording and management, and motion/alarm events.
+  The manufacturer reuses several standard camera dps for litter box
+  functions (`floodlight_switch` is do not disturb, `wireless_awake`
+  is the ionizer, `accessory_lock` is the prompt tone,
+  `wireless_batterylock` is the indicator light and
+  `ipc_siren_volume` is the exhaust deodorising time).
+
 ## 2026.7.2 - 2026-07-07
 
 ### Added

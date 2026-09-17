@@ -1,0 +1,803 @@
+name: Cat litter box
+products:
+  # Self cleaning litter box with a built in PTZ camera.  The Tuya
+  # category is "sp" (smart camera), so the standard camera dps are
+  # joined by litter box specific dps in the 231-255 range.  A few of
+  # the camera dps are reused by the manufacturer for other purposes,
+  # these are noted below.
+  - id: fpvvwnudubvi5zbv
+    model: Smart Cat Litter Box
+    model_id: e1n272hw
+entities:
+  # Litter box
+  - entity: button
+    name: Clean
+    icon: "mdi:broom"
+    dps:
+      - id: 235
+        type: boolean
+        name: button
+  - entity: button
+    name: Empty
+    icon: "mdi:delete-empty"
+    dps:
+      - id: 236
+        type: boolean
+        name: button
+  - entity: button
+    name: Level litter
+    icon: "mdi:rake"
+    dps:
+      - id: 240
+        type: boolean
+        name: button
+  - entity: switch
+    translation_key: auto_clean
+    category: config
+    dps:
+      - id: 239
+        type: boolean
+        name: switch
+  - entity: number
+    name: Clean delay
+    class: duration
+    icon: "mdi:timer-cog"
+    category: config
+    dps:
+      - id: 250
+        type: integer
+        name: value
+        unit: s
+        range:
+          min: 20
+          max: 900
+        mapping:
+          - step: 20
+  - entity: number
+    name: Levelling angle
+    icon: "mdi:angle-acute"
+    category: config
+    dps:
+      - id: 252
+        type: integer
+        name: value
+        range:
+          min: 0
+          max: 6
+  - entity: sensor
+    name: Cat weight
+    class: weight
+    icon: "mdi:cat"
+    dps:
+      - id: 231
+        type: integer
+        name: sensor
+        unit: kg
+        class: measurement
+        mapping:
+          - scale: 1000
+  - entity: sensor
+    name: Visits today
+    icon: "mdi:emoticon-poop"
+    dps:
+      - id: 232
+        type: integer
+        name: sensor
+        unit: visits
+        class: measurement
+  - entity: sensor
+    name: Visit duration
+    class: duration
+    icon: "mdi:timer-sand"
+    dps:
+      - id: 253
+        type: integer
+        name: sensor
+        unit: s
+        class: measurement
+  - entity: binary_sensor
+    class: occupancy
+    icon: "mdi:cat"
+    dps:
+      - id: 238
+        type: boolean
+        name: sensor
+  - entity: binary_sensor
+    name: Waste bin
+    class: problem
+    icon: "mdi:delete-alert"
+    dps:
+      - id: 237
+        type: boolean
+        name: sensor
+  - entity: switch
+    name: Waste bin detection
+    icon: "mdi:delete-clock"
+    category: config
+    dps:
+      - id: 248
+        type: boolean
+        name: switch
+  - entity: button
+    name: Waste bin reset
+    icon: "mdi:restart-alert"
+    category: config
+    dps:
+      - id: 246
+        type: boolean
+        name: button
+  - entity: binary_sensor
+    name: Exhaust pipe
+    class: problem
+    category: diagnostic
+    icon: "mdi:pipe-disconnected"
+    dps:
+      - id: 247
+        type: boolean
+        name: sensor
+        mapping:
+          - dps_val: true
+            value: false
+          - dps_val: false
+            value: true
+  - entity: switch
+    name: Toilet notification
+    icon: "mdi:message-alert"
+    category: config
+    dps:
+      - id: 245
+        type: boolean
+        name: switch
+  - entity: switch
+    translation_key: uv_sterilization
+    category: config
+    dps:
+      - id: 243
+        type: boolean
+        name: switch
+  - entity: switch
+    name: Auto deodorise
+    icon: "mdi:scent"
+    category: config
+    dps:
+      - id: 254
+        type: boolean
+        name: switch
+  - entity: number
+    # ipc_siren_volume is reused for the exhaust deodorising time
+    name: Deodorising time
+    icon: "mdi:scent"
+    category: config
+    dps:
+      - id: 195
+        type: integer
+        name: value
+        unit: min
+        range:
+          min: 0
+          max: 30
+  - entity: number
+    name: Deodorise now
+    icon: "mdi:flower"
+    category: config
+    dps:
+      - id: 251
+        type: integer
+        name: value
+        unit: min
+        range:
+          min: 0
+          max: 1440
+  - entity: sensor
+    class: temperature
+    dps:
+      - id: 241
+        type: integer
+        name: sensor
+        unit: C
+        class: measurement
+  - entity: sensor
+    class: humidity
+    dps:
+      - id: 244
+        type: integer
+        name: sensor
+        unit: "%"
+        class: measurement
+  - entity: select
+    name: Units
+    icon: "mdi:scale-balance"
+    category: config
+    dps:
+      - id: 249
+        type: boolean
+        name: option
+        mapping:
+          - dps_val: false
+            value: Metric
+          - dps_val: true
+            value: Imperial
+  - entity: switch
+    # wireless_awake is reused for the ionizer
+    translation_key: ionizer
+    category: config
+    dps:
+      - id: 149
+        type: boolean
+        name: switch
+  - entity: switch
+    # accessory_lock is reused for the prompt tones
+    translation_key: sound
+    category: config
+    dps:
+      - id: 148
+        type: boolean
+        name: switch
+  - entity: switch
+    # floodlight_switch is reused for do not disturb
+    translation_key: do_not_disturb
+    category: config
+    dps:
+      - id: 138
+        type: boolean
+        name: switch
+  - entity: switch
+    # wireless_batterylock is reused for the litter box light
+    name: Indicator light
+    icon: "mdi:led-on"
+    category: config
+    dps:
+      - id: 153
+        type: boolean
+        name: switch
+  - entity: button
+    translation_key: factory_reset
+    category: config
+    dps:
+      - id: 234
+        type: boolean
+        name: button
+  # Camera
+  - entity: light
+    translation_key: indicator
+    category: config
+    dps:
+      - id: 101
+        type: boolean
+        name: switch
+  - entity: switch
+    translation_key: flip_image
+    category: config
+    dps:
+      - id: 103
+        type: boolean
+        name: switch
+  - entity: switch
+    translation_key: watermark
+    category: config
+    dps:
+      - id: 104
+        type: boolean
+        name: switch
+  - entity: switch
+    name: Privacy mode
+    icon: "mdi:incognito"
+    category: config
+    dps:
+      - id: 105
+        type: boolean
+        name: switch
+  - entity: select
+    translation_key: night_vision
+    category: config
+    dps:
+      - id: 108
+        type: string
+        name: option
+        mapping:
+          - dps_val: "0"
+            value: auto
+          - dps_val: "1"
+            value: "off"
+          - dps_val: "2"
+            value: "on"
+  - entity: select
+    name: Night mode
+    icon: "mdi:weather-night"
+    category: config
+    dps:
+      - id: 124
+        type: string
+        name: option
+        mapping:
+          - dps_val: auto
+            value: Auto
+          - dps_val: ir_mode
+            value: Infrared
+          - dps_val: color_mode
+            value: Color
+  - entity: select
+    name: Anti-flicker
+    icon: "mdi:television-classic"
+    category: config
+    dps:
+      - id: 188
+        type: string
+        name: option
+        mapping:
+          - dps_val: "0"
+            value: "Off"
+          - dps_val: "1"
+            value: 50Hz
+          - dps_val: "2"
+            value: 60Hz
+  - entity: number
+    translation_key: volume
+    category: config
+    dps:
+      - id: 160
+        type: integer
+        name: value
+        unit: "%"
+        range:
+          min: 1
+          max: 100
+  # Motion detection
+  - entity: switch
+    translation_key: motion_detection
+    category: config
+    dps:
+      - id: 134
+        type: boolean
+        name: switch
+  - entity: select
+    translation_key: motion_sensitivity
+    category: config
+    dps:
+      - id: 106
+        type: string
+        name: option
+        mapping:
+          - dps_val: "0"
+            value: low
+          - dps_val: "1"
+            value: medium
+          - dps_val: "2"
+            value: high
+  - entity: select
+    name: Motion alarm interval
+    icon: "mdi:timer-alert"
+    category: config
+    dps:
+      - id: 133
+        type: string
+        name: option
+        mapping:
+          - dps_val: "1"
+            value: 1 minute
+          - dps_val: "3"
+            value: 3 minutes
+          - dps_val: "5"
+            value: 5 minutes
+  - entity: switch
+    name: Motion detection area
+    icon: "mdi:crop"
+    category: config
+    dps:
+      - id: 168
+        type: boolean
+        name: switch
+      - id: 169
+        type: string
+        name: area
+  - entity: switch
+    name: Human filter
+    icon: "mdi:human"
+    category: config
+    dps:
+      - id: 170
+        type: boolean
+        name: switch
+  - entity: switch
+    name: Motion tracking
+    icon: "mdi:motion"
+    category: config
+    dps:
+      - id: 161
+        type: boolean
+        name: switch
+  - entity: switch
+    name: Mark objects
+    icon: "mdi:image-filter-center-focus"
+    category: config
+    dps:
+      - id: 198
+        type: boolean
+        name: switch
+  - entity: event
+    class: motion
+    dps:
+      - id: 115
+        type: base64
+        name: event
+        optional: true
+        persist: false
+        sensitive: true
+        mapping:
+          - dps_val: null
+            value: null
+          - value: detected
+      - id: 115
+        type: base64
+        name: snapshot
+        optional: true
+        sensitive: true
+      - id: 212
+        type: base64
+        name: message
+        optional: true
+        sensitive: true
+  - entity: event
+    translation_key: alarm
+    dps:
+      - id: 185
+        type: base64
+        name: event
+        optional: true
+        persist: false
+        sensitive: true
+        mapping:
+          - dps_val: null
+            value: null
+          - value: alarm
+      - id: 185
+        type: base64
+        name: message
+        optional: true
+        sensitive: true
+  # Siren
+  - entity: siren
+    dps:
+      - id: 159
+        type: boolean
+        name: switch
+  - entity: switch
+    name: Auto siren
+    icon: "mdi:bullhorn"
+    category: config
+    dps:
+      - id: 120
+        type: boolean
+        name: switch
+  # Storage
+  - entity: switch
+    name: SD card recording
+    icon: "mdi:record-rec"
+    category: config
+    dps:
+      - id: 150
+        type: boolean
+        name: switch
+  - entity: select
+    translation_key: recording_mode
+    category: config
+    dps:
+      - id: 151
+        type: string
+        name: option
+        mapping:
+          - dps_val: "1"
+            value: event
+          - dps_val: "2"
+            value: continuous
+  - entity: sensor
+    name: SD card
+    class: enum
+    translation_key: status
+    category: diagnostic
+    icon: "mdi:micro-sd"
+    dps:
+      - id: 110
+        type: integer
+        name: sensor
+        mapping:
+          - dps_val: 1
+            value: normal
+          - dps_val: 2
+            value: fault
+          - dps_val: 3
+            value: full
+          - dps_val: 4
+            value: formatting
+          - dps_val: 5
+            value: missing
+          - dps_val: null
+            value: missing
+      - id: 109
+        type: string
+        name: storage
+  - entity: button
+    name: Format SD card
+    icon: "mdi:micro-sd"
+    category: config
+    dps:
+      - id: 111
+        type: boolean
+        name: button
+        optional: true
+        persist: false
+      - id: 117
+        type: integer
+        name: state
+        optional: true
+        mapping:
+          - dps_val: -2000
+            value: Formatting
+          - dps_val: -2001
+            value: Format failed
+          - dps_val: -2002
+            value: Card missing
+          - dps_val: -2003
+            value: Card error
+  - entity: button
+    name: Eject SD card
+    icon: "mdi:eject"
+    category: config
+    dps:
+      - id: 112
+        type: boolean
+        name: button
+  - entity: switch
+    name: SD card percentage
+    icon: "mdi:sd"
+    category: config
+    dps:
+      - id: 233
+        type: boolean
+        name: switch
+  # Pan, tilt and zoom
+  - entity: button
+    name: Pan stop
+    icon: "mdi:stop"
+    dps:
+      - id: 116
+        type: boolean
+        name: button
+      - id: 119
+        type: string
+        optional: true
+        name: pan_command
+        mapping:
+          - dps_val: "0"
+            value: up
+          - dps_val: "1"
+            value: right-up
+          - dps_val: "2"
+            value: right
+          - dps_val: "3"
+            value: right-down
+          - dps_val: "4"
+            value: down
+          - dps_val: "5"
+            value: left-down
+          - dps_val: "6"
+            value: left
+          - dps_val: "7"
+            value: left-up
+          - dps_val: "8"
+            value: idle
+          - dps_val: "9"
+            value: self-test
+  - entity: button
+    name: Pan up
+    icon: "mdi:arrow-up-thick"
+    dps:
+      - id: 119
+        type: string
+        optional: true
+        name: button
+        mapping:
+          - dps_val: "0"
+            value: true
+  - entity: button
+    name: Pan right-up
+    icon: "mdi:arrow-top-right-thick"
+    dps:
+      - id: 119
+        type: string
+        optional: true
+        name: button
+        mapping:
+          - dps_val: "1"
+            value: true
+  - entity: button
+    name: Pan right
+    icon: "mdi:arrow-right-thick"
+    dps:
+      - id: 119
+        type: string
+        optional: true
+        name: button
+        mapping:
+          - dps_val: "2"
+            value: true
+  - entity: button
+    name: Pan right-down
+    icon: "mdi:arrow-bottom-right-thick"
+    dps:
+      - id: 119
+        type: string
+        optional: true
+        name: button
+        mapping:
+          - dps_val: "3"
+            value: true
+  - entity: button
+    name: Pan down
+    icon: "mdi:arrow-down-thick"
+    dps:
+      - id: 119
+        type: string
+        optional: true
+        name: button
+        mapping:
+          - dps_val: "4"
+            value: true
+  - entity: button
+    name: Pan left-down
+    icon: "mdi:arrow-bottom-left-thick"
+    dps:
+      - id: 119
+        type: string
+        optional: true
+        name: button
+        mapping:
+          - dps_val: "5"
+            value: true
+  - entity: button
+    name: Pan left
+    icon: "mdi:arrow-left-thick"
+    dps:
+      - id: 119
+        type: string
+        optional: true
+        name: button
+        mapping:
+          - dps_val: "6"
+            value: true
+  - entity: button
+    name: Pan left-up
+    icon: "mdi:arrow-top-left-thick"
+    dps:
+      - id: 119
+        type: string
+        optional: true
+        name: button
+        mapping:
+          - dps_val: "7"
+            value: true
+  - entity: button
+    name: PTZ calibration
+    icon: "mdi:arrow-decision"
+    category: config
+    dps:
+      - id: 132
+        type: boolean
+        name: button
+      - id: 178
+        type: string
+        optional: true
+        name: memory_point_set
+  - entity: button
+    name: Zoom in
+    icon: "mdi:magnify-plus"
+    dps:
+      - id: 163
+        type: string
+        optional: true
+        name: button
+        mapping:
+          - dps_val: "1"
+            value: true
+  - entity: button
+    name: Zoom out
+    icon: "mdi:magnify-minus"
+    dps:
+      - id: 163
+        type: string
+        optional: true
+        name: button
+        mapping:
+          - dps_val: "0"
+            value: true
+  - entity: button
+    name: Stop zooming
+    icon: "mdi:stop-circle-outline"
+    dps:
+      - id: 164
+        type: boolean
+        name: button
+  - entity: text
+    name: Zoom setting
+    icon: "mdi:magnify-scan"
+    category: config
+    hidden: true
+    dps:
+      - id: 255
+        type: string
+        name: value
+        optional: true
+  # Cruise
+  - entity: switch
+    name: Cruise
+    icon: "mdi:panorama-sphere"
+    category: config
+    dps:
+      - id: 174
+        type: boolean
+        name: switch
+  - entity: select
+    name: Cruise mode
+    icon: "mdi:panorama-sphere"
+    category: config
+    dps:
+      - id: 175
+        type: string
+        name: option
+        mapping:
+          - dps_val: "0"
+            value: Panoramic
+          - dps_val: "1"
+            value: Preset points
+      - id: 174
+        type: boolean
+        name: available
+  - entity: select
+    name: Cruise period
+    icon: "mdi:clock-outline"
+    category: config
+    dps:
+      - id: 176
+        type: string
+        name: option
+        mapping:
+          - dps_val: "0"
+            value: All day
+          - dps_val: "1"
+            value: Scheduled
+      - id: 174
+        type: boolean
+        name: available
+  - entity: text
+    name: Cruise schedule
+    icon: "mdi:calendar-clock"
+    category: config
+    hidden: true
+    dps:
+      - id: 177
+        type: string
+        name: value
+        optional: true
+  - entity: sensor
+    name: Cruise status
+    class: enum
+    category: diagnostic
+    icon: "mdi:panorama-sphere"
+    dps:
+      - id: 179
+        type: string
+        name: sensor
+        mapping:
+          - dps_val: "0"
+            value: Panoramic cruising
+          - dps_val: "1"
+            value: Preset point cruising
+          - dps_val: "2"
+            value: Not cruising
+  - entity: button
+    class: restart
+    category: config
+    dps:
+      - id: 162
+        type: boolean
+        name: button
