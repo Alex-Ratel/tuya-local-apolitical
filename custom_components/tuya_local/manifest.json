@@ -1,6 +1,8 @@
 {
     "domain": "tuya_local",
     "name": "Tuya Local",
+    "after_dependencies": ["tuya"],
+    "categories": ["hubs_protocols.wireless_protocols"],
     "codeowners": [
         "@Alex-Ratel"
     ],
@@ -15,8 +17,8 @@
         "tinytuya"
     ],
     "requirements": [
-        "tinytuya==1.20.0",
-        "tuya-device-sharing-sdk~=0.2.4"
+        "tinytuya==1.22.0",
+        "tuya-device-sharing-sdk~=0.2.15"
     ],
-    "version": "2026.9.1"
+    "version": "2026.12.2"
 }

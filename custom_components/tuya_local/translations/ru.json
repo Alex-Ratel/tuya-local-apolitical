@@ -126,6 +126,12 @@
             }
         }
     },
+    "issues": {
+        "deprecated_camera_platform": {
+            "title": "Платформа камеры Tuya Local устарела",
+            "description": "Платформа камеры Tuya Local устарела и будет удалена в будущей версии. Пожалуйста, измените конфигурацию {config_filename}, чтобы использовать отдельные низкоуровневые сущности для каждого управления (переключатель, выбор, событие и т.д.)."
+        }
+    },
     "entity": {
         "binary_sensor": {
             "direction": {
@@ -156,6 +162,7 @@
                             "chamber_low_temperature": "Защита от низкой температуры камеры",
                             "chamber_overheat": "Защита от перегрева камеры",
                             "communication_error": "Ошибка связи",
+                            "door_open": "Дверь открыта",
                             "drain_blocked": "Заблокирован слив",
                             "evaporation_tray_low_temperature": "Защита от низкой температуры лотка для испарения",
                             "evaporation_tray_overheat": "Защита от перегрева лотка для испарения",
@@ -163,6 +170,8 @@
                             "firewall_sensor_fault": "Ошибка датчика брандмауэра",
                             "gas_leak": "Утечка газа",
                             "heating_fault": "Неисправность нагрева",
+                            "high_temperature": "Высокая температура",
+                            "low_temperature": "Низкая температура",
                             "no_water": "Нет воды",
                             "ok": "OK",
                             "overflow": "Переполнение",
@@ -212,6 +221,13 @@
                 "state": {
                     "off": "OK",
                     "on": "Низкий"
+                }
+            },
+            "water_flow": {
+                "name": "Поток воды",
+                "state": {
+                    "off": "Заблокирован",
+                    "on": "Нормальный"
                 }
             }
         },
@@ -310,7 +326,9 @@
                             "fan_only": "Вентилятор",
                             "heat": "Теплый воздух",
                             "floor_cool": "Прохладный пол",
-                            "floor_heat": "Теплый пол"
+                            "floor_heat": "Теплый пол",
+                            "air_floor_cool": "Прохладный воздух и пол",
+                            "air_floor_heat": "Теплый воздух и пол"
                         }
                     }
                 }
@@ -345,6 +363,19 @@
                     }
                 }
             },
+            "fireplace": {
+                "name": "Камин",
+                "state_attributes": {
+                    "preset_mode": {
+                        "state": {
+                            "low": "Низкий",
+                            "medium": "Средний",
+                            "high": "Высокий",
+                            "flame_only": "Только пламя"
+                        }
+                    }
+                }
+            },
             "heater": {
                 "name": "Обогреватель",
                 "state_attributes": {
@@ -357,7 +388,9 @@
                             "program_2": "Программа 2",
                             "program_3": "Программа 3",
                             "standby": "Режим ожидания",
-                            "fan_only": "Вентилятор"
+                            "fan_only": "Вентилятор",
+                            "program": "Программа",
+                            "anti_frost": "Антифриз"
                         }
                     }
                 }
@@ -409,6 +442,9 @@
         "event": {
             "alarm": {
                 "name": "Тревога"
+            },
+            "notification": {
+                "name": "Уведомление"
             }
         },
         "humidifier": {
@@ -437,6 +473,7 @@
                             "medium": "Средний",
                             "high": "Высокий",
                             "strong": "Сильный",
+                            "fresh": "Свежий",
                             "displayoff": "Дисплей выкл"
                         }
                     }
@@ -504,7 +541,7 @@
                             "auto": "Авто",
                             "manual": "Ручной",
                             "eco": "Эко",
-                            "anti-condensation": "Антиконденсация",
+                            "anti_condensation": "Антиконденсация",
                             "extractor": "Экстрактор",
                             "heat_recovery": "Тепловосстановление",
                             "timer": "Таймер",
@@ -631,7 +668,9 @@
                     "hotwater_cool": "Горячая вода и охлаждение",
                     "hotwater_heat": "Горячая вода и нагрев",
                     "hotwater_auto": "Горячая вода и авто",
-                    "hotwater_floor_heat": "Горячая вода и теплый пол"
+                    "hotwater_floor_heat": "Горячая вода и теплый пол",
+                    "on": "Вкл",
+                    "linked": "Связанный"
                 }
             },
             "initial_state": {
@@ -674,6 +713,7 @@
                     "english_child": "English (Child)",
                     "french": "Français",
                     "german": "Deutsch",
+                    "hungarian": "Magyar",
                     "italian": "Italiano",
                     "japanese": "日本語",
                     "korean": "한국어",
@@ -688,7 +728,15 @@
                     "romanian": "Română",
                     "slovak": "Slovenčina",
                     "thai": "ไทย",
-                    "vietnamese": "Tiếng Việt"
+                    "vietnamese": "Tiếng Việt",
+                    "english_au": "English (Australia)",
+                    "english_ca": "English (Canada)",
+                    "english_in": "English (India)",
+                    "english_us": "English (United States)",
+                    "french_ca": "Français (Canada)",
+                    "hindi": "हिंदी",
+                    "spanish_us": "Español (Estados Unidos)",
+                    "off": "Выкл"
                 }
             },
             "light_mode": {
@@ -699,7 +747,21 @@
                     "state": "Состояние",
                     "locator": "Локатор",
                     "auto": "Авто",
-                    "flash": "Мигание"
+                    "flash": "Мигание",
+                    "breathe": "Дыхание",
+                    "random": "Случайный",
+                    "color": "Цвет",
+                    "favorite": "Избранное",
+                    "multi_color": "Многоцветный",
+                    "custom": "Пользовательский",
+                    "mode_1": "Режим 1",
+                    "mode_2": "Режим 2",
+                    "mode_3": "Режим 3",
+                    "door": "Дверь",
+                    "timer": "Таймер",
+                    "24h": "24 часа",
+                    "30m": "30 минут",
+                    "1m": "1 минута"
                 }
             },
             "mopping": {
@@ -788,6 +850,8 @@
                 "state": {
                     "cancel": "Отмена",
                     "continuous": "Непрерывный",
+                    "custom": "Пользовательский",
+                    "immediate": "Немедленный",
                     "5s": "5 секунд",
                     "10s": "10 секунд",
                     "15s": "15 секунд",
@@ -860,7 +924,16 @@
                     "4d": "4 дня",
                     "5d": "5 дней",
                     "6d": "6 дней",
-                    "7d": "7 дней"
+                    "7d": "7 дней",
+                    "10d": "10 дней",
+                    "30d": "30 дней",
+                    "60d": "60 дней",
+                    "80d": "80 дней",
+                    "90d": "90 дней",
+                    "100d": "100 дней",
+                    "120d": "120 дней",
+                    "160d": "160 дней",
+                    "365d": "365 дней"
                 }
             },
             "temperature_unit": {
@@ -1150,6 +1223,12 @@
             "ambient_temperature": {
                 "name": "Температура окружающей среды"
             },
+            "inlet_temperature": {
+                "name": "Температура на входе"
+            },
+            "outlet_temperature": {
+                "name": "Температура на выходе"
+            },
             "cleanliness": {
                 "name": "Чистота",
                 "state": {
@@ -1167,6 +1246,17 @@
                     "poor": "Плохое",
                     "severe": "Серьезн",
                     "danger": "Опасно"
+                }
+            },
+            "sd_status": {
+                "name": "Статус SD-карты",
+                "state": {
+                    "fault": "Ошибка",
+                    "formatting": "Форматирование",
+                    "full": "Полный",
+                    "missing": "Отсутствует",
+                    "normal": "Нормальный",
+                    "unformatted": "Не отформатировано"
                 }
             },
             "status": {
@@ -1228,6 +1318,7 @@
                     "occupied": "Занято",
                     "normal": "Нормально",
                     "low": "Низкий",
+                    "medium": "Средний",
                     "high": "Высокий",
                     "unwashed": "Не помыто",
                     "pre_washing": "Предварительная стирка",
@@ -1247,8 +1338,6 @@
                     "full": "Полный",
                     "empty": "Пустой",
                     "missing": "Отсутствует",
-                    "formatting": "Форматирование",
-                    "unformatted": "Не отформатировано",
                     "failed": "Не удалось",
                     "replying": "Ответ",
                     "playback": "Воспроизведение",
@@ -1265,7 +1354,12 @@
                     "drain_normal_water": "Слив обычной воды",
                     "high_temperature_emptying": "Опорожнение при высокой температуре",
                     "high_temperature_emptied": "Опорожнение при высокой температуре завершено",
-                    "storage": "Хранение"
+                    "storage": "Хранение",
+                    "covered": "Покрыто",
+                    "cover_detected": "Обнаружено покрытие",
+                    "boost": "Ускорение",
+                    "from_grid": "От сети",
+                    "generating": "Генерация"
                 }
             },
             "time_remaining": {
@@ -1369,6 +1463,9 @@
                     "off": "Открыт",
                     "on": "Закрыт"
                 }
+            },
+            "camera_record": {
+                "name": "Запись камеры"
             },
             "do_not_disturb": {
                 "name": "Не беспокоить"

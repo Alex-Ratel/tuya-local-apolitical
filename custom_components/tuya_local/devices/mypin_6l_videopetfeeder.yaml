@@ -5,8 +5,7 @@ products:
     model: 6L
 entities:
   - entity: switch
-    name: Camera record
-    icon: "mdi:record"
+    translation_key: camera_record
     dps:
       - id: 150
         type: boolean
@@ -20,25 +19,6 @@ entities:
         type: boolean
         optional: true
         name: switch
-  - entity: camera
-    deprecated: switch_camera_record, switch_motion_detection  # 2026-06-08
-    dps:
-      - id: 113
-        type: boolean
-        optional: true
-        name: motion_enable
-        mapping:
-          - dps_val: null
-            value: false
-            hidden: true
-      - id: 150
-        type: boolean
-        optional: true
-        name: record
-        mapping:
-          - dps_val: null
-            value: false
-            hidden: true
   - entity: light
     translation_key: indicator
     category: config
@@ -71,10 +51,8 @@ entities:
           - dps_val: "2"
             value: "on"
   - entity: sensor
-    name: SD status
-    translation_key: status
+    translation_key: sd_status
     class: enum
-    icon: "mdi:micro-sd"
     category: diagnostic
     dps:
       - id: 110
@@ -207,7 +185,6 @@ entities:
         optional: true
   - entity: sensor
     class: battery
-    category: diagnostic
     dps:
       - id: 238
         type: string

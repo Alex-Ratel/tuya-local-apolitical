@@ -6,6 +6,9 @@ products:
   - id: i5mqmxkho1vahdt2
     manufacturer: SmartMCB
     model: SMT006-8
+  - id: t9ffmdin
+    manufacturer: Nous
+    model: D5Z Pro
 entities:
   - entity: switch
     translation_key: breaker
@@ -111,23 +114,23 @@ entities:
           - scale: 100
   - entity: sensor
     class: voltage
-    category: diagnostic
     dps:
       - id: 6
         type: base64
         name: sensor
         optional: true
+        class: measurement
         unit: V
         mask: "FFFF000000000000"
         mapping:
           - scale: 10
   - entity: sensor
     class: current
-    category: diagnostic
     dps:
       - id: 6
         type: base64
         name: sensor
+        class: measurement
         optional: true
         unit: A
         mask: "0000FFFFFF000000"
@@ -135,7 +138,6 @@ entities:
           - scale: 1000
   - entity: sensor
     class: power
-    category: diagnostic
     dps:
       - id: 6
         type: base64
@@ -143,11 +145,11 @@ entities:
         optional: true
         unit: kW
         mask: "0000000000FFFFFF"
+        class: measurement
         mapping:
           - scale: 1000
   - entity: sensor
     class: temperature
-    category: diagnostic
     dps:
       - id: 103
         type: integer
@@ -181,3 +183,28 @@ entities:
           max: 999999
         mapping:
           - scale: 100
+  - entity: sensor
+    translation_key: status
+    class: enum
+    category: diagnostic
+    hidden: unavailable
+    dps:
+      - id: 127
+        type: string
+        optional: true
+        name: sensor
+        mapping:
+          - dps_val: "0"
+            value: standby
+          - dps_val: "1"
+            value: from_grid
+          - dps_val: "2"
+            value: generating
+      - id: 127
+        type: string
+        optional: true
+        name: available
+        mapping:
+          - dps_val: null
+            value: false
+          - value: true

@@ -1,9 +1,10 @@
 import asyncio
+import logging
 from time import time
 
 import pytest
+from homeassistant.core import CoreState
 
-# from homeassistant.const import EVENT_HOMEASSISTANT_STARTED, EVENT_HOMEASSISTANT_STOP
 from custom_components.tuya_local.const import CONF_DEVICE_ID, DOMAIN
 from custom_components.tuya_local.device import TuyaLocalDevice, async_delete_device
 
@@ -58,6 +59,21 @@ def test_name(subject):
 def test_unique_id(subject, mock_api):
     """Returns the unique ID presented by the API class."""
     assert subject.unique_id is mock_api().id
+
+
+def test_subdevice_unique_id_is_scoped_by_gateway(patched_hass, mock_api):
+    """Returns a gateway-scoped ID for a child device."""
+    subject = TuyaLocalDevice(
+        "Some name",
+        "gateway_id",
+        "some.ip.address",
+        "some_local_key",
+        "3.3",
+        "child_id",
+        patched_hass,
+    )
+
+    assert subject.unique_id == "gateway_id/child_id"
 
 
 def test_device_info(subject, mock_api):
@@ -174,11 +190,22 @@ async def test_api_protocol_version_is_rotated_with_each_failure(
 
     mock_api().set_version.assert_has_calls(
         [
+            mocker.call(3.3),
             mocker.call(3.1),
             mocker.call(3.2),
             mocker.call(3.4),
             mocker.call(3.5),
             mocker.call(3.3),
+            mocker.call(3.4),
+            mocker.call(3.5),
+            mocker.call(3.3),
+            mocker.call(3.1),
+            mocker.call(3.2),
+            mocker.call(3.4),
+            mocker.call(3.5),
+            mocker.call(3.3),
+            mocker.call(3.4),
+            mocker.call(3.5),
             mocker.call(3.3),
             mocker.call(3.1),
         ]
@@ -427,13 +454,11 @@ def test_start_starts_when_ha_running(subject, patched_hass, mocker):
 
     # Did it actually start?
     subject.actually_start.assert_called_once()
-    # Did it cancel the startup listener?
-    assert subject._startup_listener is None
-    listener.assert_called_once()
 
 
 def test_start_schedules_for_later_when_ha_starting(subject, patched_hass, mocker):
     # Set up preconditions
+    patched_hass.state = CoreState.starting
     patched_hass.is_running = False
     subject.actually_start = mocker.MagicMock()
 
@@ -656,6 +681,97 @@ async def test_async_receive(subject, mock_api, mocker):
     mock_api().set_socketPersistent.assert_called_once_with(False)
 
 
+def patch_receive(subject, mocker, polls):
+    """Make the receive loop receive a fixed list of polls, then finish."""
+
+    async def receive():
+        for poll in polls:
+            yield poll
+
+    mocker.patch.object(subject, "async_receive", side_effect=receive)
+
+
+@pytest.mark.asyncio
+async def test_receive_loop_continues_when_entity_state_write_fails(subject, mocker):
+    """An entity that cannot write its state does not affect other entities."""
+    bad = mocker.MagicMock()
+    bad.schedule_update_ha_state.side_effect = ValueError("bad state")
+    good = mocker.MagicMock()
+    subject._children = [bad, good]
+    patch_receive(subject, mocker, [{"1": True}, {"1": False}])
+
+    await subject.receive_loop()
+
+    assert bad.schedule_update_ha_state.call_count == 2
+    assert good.schedule_update_ha_state.call_count == 2
+
+
+@pytest.mark.asyncio
+async def test_receive_loop_continues_when_on_receive_fails(subject, mocker):
+    """An entity that fails to process data does not affect other entities."""
+    bad = mocker.MagicMock()
+    bad.on_receive.side_effect = ValueError("bad data")
+    good = mocker.MagicMock()
+    subject._children = [bad, good]
+    patch_receive(subject, mocker, [{"1": True}, {"1": False}])
+
+    await subject.receive_loop()
+
+    assert bad.on_receive.call_count == 2
+    assert good.on_receive.call_count == 2
+    assert good.schedule_update_ha_state.call_count == 2
+
+
+@pytest.mark.asyncio
+async def test_receive_loop_skips_entity_not_added_to_hass(subject, mocker, caplog):
+    """HA clears hass on entities it failed to add, so they cannot be updated."""
+    failed = mocker.MagicMock()
+    failed.hass = None
+    good = mocker.MagicMock()
+    subject._children = [failed, good]
+    patch_receive(subject, mocker, [{"1": True}])
+
+    await subject.receive_loop()
+
+    failed.schedule_update_ha_state.assert_not_called()
+    good.schedule_update_ha_state.assert_called_once()
+    assert not [r for r in caplog.records if r.levelno >= logging.ERROR]
+
+
+@pytest.mark.asyncio
+async def test_receive_loop_propagates_cancellation(subject, mocker):
+    """Cancellation is not swallowed, so HA can stop the task."""
+
+    async def receive():
+        raise asyncio.CancelledError
+        yield
+
+    mocker.patch.object(subject, "async_receive", side_effect=receive)
+    with pytest.raises(asyncio.CancelledError):
+        await subject.receive_loop()
+
+
+@pytest.mark.asyncio
+async def test_async_receive_can_be_closed(subject, mock_api):
+    """The generator exits when closed, instead of continuing to poll."""
+    mock_api().status.return_value = {"dps": {"1": "INIT"}}
+    subject._running = True
+    subject._cached_state = {"updated_at": 0}
+    loop = subject.async_receive()
+    await loop.__anext__()
+    # raises RuntimeError if the generator ignores GeneratorExit
+    await loop.aclose()
+
+
+@pytest.mark.asyncio
+async def test_retry_does_not_swallow_cancellation(subject, mocker):
+    """Cancellation during a poll is not treated as a failed connection."""
+    func = mocker.MagicMock(side_effect=asyncio.CancelledError)
+    with pytest.raises(asyncio.CancelledError):
+        await subject._retry_on_failed_connection(func, "error")
+    func.assert_called_once()
+
+
 def test_should_poll(subject):
     subject._cached_state = {"1": "sample", "updated_at": time()}
     subject._poll_only = False
@@ -676,3 +792,56 @@ def test_should_poll(subject):
     # Test initial polling
     subject._cached_state = {}
     assert subject.should_poll
+
+
+@pytest.mark.asyncio
+async def test_refresh_error_reports_device_error_code(subject, mock_api, caplog):
+    """The error code and message returned by the device are logged."""
+    subject._api_protocol_working = False
+    subject._protocol_configured = "3.3"
+    mock_api().status.return_value = {
+        "Error": "Check device key or version",
+        "Err": "914",
+        "Payload": None,
+    }
+
+    with caplog.at_level(logging.ERROR):
+        await subject.async_refresh()
+
+    assert "914" in caplog.text
+    assert "Check device key or version" in caplog.text
+    # 914 is ambiguous, so the possible causes are spelled out
+    assert "power cycled" in caplog.text
+
+
+@pytest.mark.asyncio
+async def test_refresh_error_without_error_code_is_unchanged(subject, mock_api, caplog):
+    """A failure that is not a device error logs the bare message."""
+    subject._api_protocol_working = False
+    subject._protocol_configured = "3.3"
+    mock_api().status.side_effect = Exception("connection refused")
+
+    with caplog.at_level(logging.ERROR):
+        await subject.async_refresh()
+
+    assert "Failed to refresh device state for Some name." in caplog.text
+    assert "Device reported error" not in caplog.text
+
+
+@pytest.mark.asyncio
+async def test_refresh_error_914_stays_quiet_when_rotating_protocols(
+    subject, mock_api, caplog
+):
+    """914 is expected while auto-detecting, so it must not log at error."""
+    subject._api_protocol_working = False
+    subject._protocol_configured = "auto"
+    mock_api().status.return_value = {
+        "Error": "Check device key or version",
+        "Err": "914",
+        "Payload": None,
+    }
+
+    with caplog.at_level(logging.ERROR):
+        await subject.async_refresh()
+
+    assert caplog.text == ""

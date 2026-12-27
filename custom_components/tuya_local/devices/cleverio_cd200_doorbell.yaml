@@ -5,8 +5,7 @@ products:
     model: CD-200
 entities:
   - entity: switch
-    name: Camera record
-    icon: "mdi:record"
+    translation_key: camera_record
     dps:
       - id: 150
         type: boolean
@@ -51,33 +50,6 @@ entities:
         type: boolean
         optional: true
         name: switch
-  - entity: camera
-    # 2026-06-08
-    deprecated: >-
-      switch_record, event_motion, event_door_image, switch_motion_detection
-    dps:
-      - id: 150
-        type: boolean
-        optional: true
-        name: record
-      - id: 154
-        type: base64
-        optional: true
-        sensitive: true
-        persist: false
-        name: snapshot
-        mapping:
-          - dps_val: null
-            value_redirect: movement_pic
-      - id: 115
-        type: base64
-        optional: true
-        sensitive: true
-        name: movement_pic
-      - id: 240
-        type: boolean
-        optional: true
-        name: motion_enable
   - entity: switch
     translation_key: flip_image
     category: config
@@ -118,11 +90,9 @@ entities:
           - dps_val: "2"
             value: "on"
   - entity: sensor
-    name: SD status
     class: enum
-    translation_key: status
+    translation_key: sd_status
     category: diagnostic
-    icon: "mdi:micro-sd"
     dps:
       - id: 110
         type: integer
@@ -306,7 +276,7 @@ entities:
         optional: true
         name: message
   - entity: event
-    name: Push message
+    translation_key: notification
     dps:
       - id: 212
         type: string

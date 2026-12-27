@@ -4,8 +4,7 @@ products:
     model: RL-617B17WIFI
 entities:
   - entity: switch
-    name: Camera record
-    icon: "mdi:record"
+    translation_key: camera_record
     dps:
       - id: 150
         type: boolean
@@ -27,21 +26,6 @@ entities:
         type: base64
         optional: true
         name: snapshot
-  - entity: camera
-    deprecated: switch_camera_record, event_door_image  # 2026-06-08
-    dps:
-      - id: 150
-        name: record
-        type: boolean
-        optional: true
-        mapping:
-          - dps_val: null
-            value: false
-      - id: 154
-        name: snapshot
-        type: base64
-        optional: true
-        sensitive: true
   - entity: lock
     name: Lock 1
     dps:
@@ -73,7 +57,7 @@ entities:
         optional: true
         name: doorbell
   - entity: event
-    name: Notification
+    translation_key: notification
     dps:
       - id: 185
         type: utf16b64

@@ -3,6 +3,17 @@
 All notable changes to this fork are documented here. This project is a fork of
 tuya-local; entries below cover changes made in the fork.
 
+## 2026.12.2 - 2026-12-27
+
+### Added
+- Support for the Air Wash X11 air purifier, including fan modes, speed,
+  sensors, display, child lock and UV control.
+
+### Changed
+- Merged upstream tuya-local through commit `c7c6c4a32`, including new
+  device configurations, integration changes and translations. Preserved the
+  fork's branding and device configurations.
+
 ## 2026.9.1 - 2026-09-17
 
 ### Added

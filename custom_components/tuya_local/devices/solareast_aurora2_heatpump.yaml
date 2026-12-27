@@ -3,6 +3,9 @@ products:
   - id: g9m7honkxjweukvt
     manufacturer: SolarEast/Adlår Castra
     model: Aurora II
+  - id: vfaiykidx9qaxrxn
+    manufacturer: Adlar
+    model: Aurora II
 entities:
   - entity: water_heater
     translation_key: water_air
@@ -224,9 +227,10 @@ entities:
         type: integer
         unit: Hz
   - entity: sensor
-    name: Inlet temperature
+    translation_key: inlet_temperature
     category: diagnostic
     class: temperature
+    deprecated: climate.current_temperature  # 2026-07-12
     dps:
       - id: 21
         name: sensor
@@ -234,7 +238,7 @@ entities:
         unit: "C"
         class: measurement
   - entity: sensor
-    name: Outlet temperature
+    translation_key: outlet_temperature
     category: diagnostic
     class: temperature
     dps:

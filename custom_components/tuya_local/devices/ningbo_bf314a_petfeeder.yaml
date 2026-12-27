@@ -26,8 +26,7 @@ entities:
         type: boolean
         name: switch
   - entity: switch
-    name: Camera record
-    icon: "mdi:record"
+    translation_key: camera_record
     dps:
       - id: 150
         type: boolean
@@ -63,31 +62,6 @@ entities:
       - id: 105
         type: boolean
         name: switch
-  - entity: camera
-    # 2026-06-08
-    deprecated: >-
-      switch_camera_privacy, switch_camera_record, event_motion,
-      switch_motion_detection
-    dps:
-      - id: 105
-        type: boolean
-        name: switch
-        mapping:
-          - dps_val: true
-            value: false
-          - dps_val: false
-            value: true
-      - id: 115
-        type: base64
-        optional: true
-        name: snapshot
-        sensitive: true
-      - id: 134
-        type: boolean
-        name: motion_enable
-      - id: 150
-        type: boolean
-        name: record
   - entity: select
     translation_key: motion_sensitivity
     category: config
@@ -103,11 +77,9 @@ entities:
           - dps_val: "2"
             value: high
   - entity: sensor
-    name: SD status
     class: enum
-    translation_key: status
+    translation_key: sd_status
     category: diagnostic
-    icon: "mdi:micro-sd"
     dps:
       - id: 110
         type: integer
@@ -293,7 +265,7 @@ entities:
         type: boolean
         name: switch
   - entity: event
-    name: Notification
+    translation_key: notification
     dps:
       - id: 212
         type: base64

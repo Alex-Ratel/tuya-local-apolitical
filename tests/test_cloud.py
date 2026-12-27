@@ -3,6 +3,15 @@
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
+from homeassistant.components.tuya.const import (
+    CONF_ENDPOINT,
+    CONF_TERMINAL_ID,
+    TUYA_RESPONSE_CODE,
+    TUYA_RESPONSE_MSG,
+    TUYA_RESPONSE_QR_CODE,
+    TUYA_RESPONSE_RESULT,
+    TUYA_RESPONSE_SUCCESS,
+)
 
 from custom_components.tuya_local.cloud import (
     HUB_CATEGORIES,
@@ -11,15 +20,8 @@ from custom_components.tuya_local.cloud import (
     TokenListener,
 )
 from custom_components.tuya_local.const import (
-    CONF_ENDPOINT,
     CONF_LOCAL_KEY,
-    CONF_TERMINAL_ID,
     DOMAIN,
-    TUYA_RESPONSE_CODE,
-    TUYA_RESPONSE_MSG,
-    TUYA_RESPONSE_QR_CODE,
-    TUYA_RESPONSE_RESULT,
-    TUYA_RESPONSE_SUCCESS,
 )
 
 
@@ -359,7 +361,7 @@ class TestHubCategories:
     def test_known_hub_categories(self):
         assert "zigbee" in HUB_CATEGORIES
         assert "wg2" in HUB_CATEGORIES
-        assert "wnykq" in HUB_CATEGORIES
 
     def test_non_hub_category(self):
         assert "dj" not in HUB_CATEGORIES
+        assert "wnykq" not in HUB_CATEGORIES

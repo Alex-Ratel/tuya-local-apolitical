@@ -3,10 +3,11 @@ products:
   - id: tftanqr9elztfkdp
     manufacturer: HunterTBK
     model: HF-6602T
+  - id: is5yumkqdhcfxskv
+    model: M18
 entities:
   - entity: switch
-    name: Camera record
-    icon: "mdi:record"
+    translation_key: camera_record
     dps:
       - id: 150
         type: boolean
@@ -51,33 +52,6 @@ entities:
         type: boolean
         optional: true
         name: switch
-  - entity: camera
-    # 2026-06-08
-    deprecated: >-
-      switch_camera_record, event_motion, event_door_image,
-      switch_motion_detection
-    dps:
-      - id: 150
-        type: boolean
-        name: record
-      - id: 154
-        type: base64
-        optional: true
-        sensitive: true
-        persist: false
-        name: snapshot
-        mapping:
-          - dps_val: null
-            value_redirect: movement_pic
-      - id: 115
-        type: base64
-        optional: true
-        sensitive: true
-        name: movement_pic
-      - id: 113
-        type: boolean
-        optional: true
-        name: motion_enable
   - entity: light
     translation_key: indicator
     category: config
@@ -111,11 +85,9 @@ entities:
           - dps_val: "2"
             value: "on"
   - entity: sensor
-    name: SD status
     class: enum
-    translation_key: status
+    translation_key: sd_status
     category: diagnostic
-    icon: "mdi:micro-sd"
     dps:
       - id: 110
         type: integer
@@ -345,7 +317,7 @@ entities:
           - dps_val: "1"
             value: Always awake
   - entity: event
-    name: Push message
+    translation_key: notification
     dps:
       - id: 212
         type: string

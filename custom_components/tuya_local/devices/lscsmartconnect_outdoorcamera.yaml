@@ -5,8 +5,7 @@ products:
     model: Dual band outdoor camera
 entities:
   - entity: switch
-    name: Camera record
-    icon: "mdi:record"
+    translation_key: camera_record
     dps:
       - id: 150
         type: boolean
@@ -42,38 +41,6 @@ entities:
       - id: 105
         type: boolean
         name: switch
-  - entity: camera
-    # 2026-06-08
-    deprecated: >-
-      switch_camera_privacy, switch_camera_record, switch_motion_detection,
-      event_motion
-    dps:
-      - id: 105
-        type: boolean
-        optional: true
-        name: switch
-        mapping:
-          - dps_val: true
-            value: false
-          - dps_val: false
-            value: true
-          - dps_val: null
-            value: true
-            hidden: true
-      - id: 134
-        type: boolean
-        name: motion_enable
-        optional: true
-      - id: 150
-        type: boolean
-        name: record
-        optional: true
-      - id: 115
-        type: base64
-        optional: true
-        persist: false
-        sensitive: true
-        name: snapshot
   - entity: switch
     translation_key: flip_image
     category: config
@@ -129,9 +96,8 @@ entities:
           - dps_val: "2"
             value: "on"
   - entity: sensor
-    name: SD status
     class: enum
-    translation_key: status
+    translation_key: sd_status
     category: diagnostic
     dps:
       - id: 110
@@ -319,7 +285,7 @@ entities:
         optional: true
         name: message
   - entity: event
-    name: Push message
+    translation_key: notification
     dps:
       - id: 212
         type: string
